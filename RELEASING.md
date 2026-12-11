@@ -24,5 +24,6 @@ dispatches a release.
 - **npm trusted publisher** for `dsh-apify-plugin` must point at `publish.yml`, with no environment
   name. Moving the `npm publish` step into another workflow breaks the OIDC handshake until the npm
   configuration is updated to match.
-- **`APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN`** is required for the version commit, the tag and the GitHub
-  release. Its account has to be allowed to push to `main`.
+- **App token policy:** the version commit, the tag and the GitHub release use an Apify Open Source
+  Release Bot token from `apify/actions/get-github-app-token`. `.github/app-token-policy.yaml` has to
+  allow `publish.yml`, and the app has to be allowed to push to `main`.
