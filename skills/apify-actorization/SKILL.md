@@ -1,6 +1,6 @@
 ---
 name: apify-actorization
-description: Convert existing projects into Apify Actors - serverless cloud programs. Actorize JavaScript/TypeScript (SDK with Actor.init/exit), Python (async context manager), or any language (CLI wrapper). Use when migrating code to Apify, wrapping CLI tools as Actors, or adding Actor SDK to existing projects.
+description: Convert existing projects into Apify Actors - serverless cloud programs. Actorize JavaScript/TypeScript (SDK with Actor.init/exit), Python (async context manager), or any language (CLI wrapper). Use when migrating code to Apify, wrapping CLI tools as Actors, or adding Actor SDK to existing projects. Don't use for new Actors from scratch (use apify-actor-development), for calling Actors from an app (use apify-sdk-integration), or for code unrelated to Apify.
 ---
 
 # Apify Actorization
@@ -33,7 +33,7 @@ apify --help
 apify --version # The flag needs Apify CLI 1.5.0 or newer
 ```
 
-If not installed, use one of these methods (listed in order of preference):
+If not installed, ask the user whether to install it, show the exact command, and wait for their confirmation. Use one of these methods (listed in order of preference):
 
 ```bash
 # Preferred: install via a package manager (provides integrity checks)
@@ -58,7 +58,7 @@ If not logged in, authenticate using OAuth (opens browser):
 apify login
 ```
 
-If browser login isn't available (headless environment or CI), ensure the `APIFY_TOKEN` environment variable is exported. The CLI reads it automatically - no explicit login needed. If the user doesn't have a token, create an API token in [Apify Console](https://console.apify.com/settings/integrations?createApiToken=true&for=Apify%20agent%20plugin&utm_source=deepseek-harness&utm_medium=integrations) and copy it right after creating it - it is shown only once.
+If browser login isn't available (headless environment or CI), ensure the `APIFY_TOKEN` environment variable is exported. The CLI reads it automatically (version 1.11.0 or newer) - no explicit login needed. If the user doesn't have a token, create an API token in [Apify Console](https://console.apify.com/settings/integrations?createApiToken=true&for=Apify%20agent%20plugin&utm_source=deepseek-harness&utm_medium=integrations) and store it in their environment, not in the chat (it is shown only once).
 
 > **Security note:** Avoid passing tokens as command-line arguments (e.g. `apify login -t <token>`).
 > Arguments are visible in process listings and may be recorded in shell history.
@@ -145,7 +145,7 @@ Validate schemas against `@apify/json_schemas` npm package.
 
 **IMPORTANT:** Always generate a README.md as part of actorization. The README is the Actor's landing page on Apify Store and is critical for discoverability (SEO), user onboarding, and support. Do not consider an Actor complete without a proper README.
 
-See the Actor README guidelines at `skills/apify-actor-development/references/actor-readme.md` for the required structure including: intro and features, data extraction table, step-by-step tutorial, pricing info, input/output examples, and FAQ. Aim for at least 300 words with SEO-optimized H2/H3 headings. Also review these top Actors for best practices:
+See the Actor README guidelines in [actor-readme.md](../apify-actor-development/references/actor-readme.md) for the required structure including: intro and features, data extraction table, step-by-step tutorial, pricing info, input/output examples, and FAQ. Aim for at least 300 words with SEO-optimized H2/H3 headings. Also review these top Actors for best practices:
 
 - [Instagram Scraper](https://apify.com/apify/instagram-scraper)
 - [Google Maps Scraper](https://apify.com/compass/crawler-google-places)
